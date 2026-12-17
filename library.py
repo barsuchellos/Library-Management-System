@@ -13,8 +13,17 @@ class Library:
         self.books = []
 
     def add_book(self, book):
-        self.books.append(book)
+        if not book.title.strip():
+           print("Book title cannot be empty.")
+           return
 
+        if any(b.title.lower() == book.title.lower() for b in self.books):
+          print(f"Book '{book.title}' already exists.")
+          return
+
+        self.books.append(book)
+        print("Book added successfully!")
+        
     def remove_book(self, title):
         for book in self.books:
             if book.title.lower() == title.lower():
@@ -29,6 +38,9 @@ class Library:
                 print(f"Found: {book}")
                 return
         print(f"Book '{title}' not found.")
+
+    def search_books(self, word):
+        return [book for book in self.books if word.lower() in book.title.lower()]    
 
     def show_books(self):
         if not self.books:
